@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — ASPIRE VISIONS LMS</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div id="loader-overlay">
+  <div class="loader-logo">
+    <div class="loader-logo-icon">🎓</div>
+    <div class="loader-logo-text"><h1>ASPIRE VISIONS</h1><span>Learning Management System</span></div>
+  </div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <p class="loader-text">Preparing your learning experience...</p>
+</div>
+
+<div class="auth-page">
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="logo">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text"><h2>ASPIRE VISIONS</h2><span>Learning Management System</span></div>
+      </div>
+      <h1 class="auth-headline">Unlock Your<br><em>Full Potential</em><br>with Us.</h1>
+      <p class="auth-subtext">A premium learning environment designed to help students and trainers collaborate, grow, and achieve excellence.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="auth-feature-icon">📚</div><span>Rich chapters, notes &amp; trainer videos</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">🧪</div><span>Exam simulations with instant PDF results</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">👥</div><span>Real-time group collaboration rooms</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">📹</div><span>Live meetings &amp; recorded session access</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">🏆</div><span>Track progress, grades &amp; achievements</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-container">
+      <div class="auth-form-header">
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your learning portal</p>
+      </div>
+
+      <div class="account-toggle" id="type-toggle">
+        <button class="active" data-type="student">🎓 Student</button>
+        <button data-type="trainer">👨‍🏫 Trainer</button>
+      </div>
+
+      <div id="login-error" class="alert alert-error" style="display:none;"></div>
+      <div id="login-success" class="alert alert-success" style="display:none;">✅ Login successful! Redirecting...</div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <input type="email" id="login-email" class="form-input" placeholder="you@example.com" autocomplete="email">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input type="password" id="login-password" class="form-input" placeholder="Enter your password">
+          <span class="input-icon toggle-password">👁</span>
+        </div>
+      </div>
+
+      <div class="auth-links">
+        <label style="display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--gray-600);cursor:pointer;">
+          <input type="checkbox" style="accent-color:var(--gold)"> Remember me
+        </label>
+        <a href="forgot-password.html" class="auth-link">Forgot password?</a>
+      </div>
+
+      <button class="btn-primary" id="login-btn">Sign In to Portal →</button>
+
+      <div class="form-divider">quick demo access</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+        <button class="demo-fill-btn" data-role="student" style="padding:11px;background:rgba(74,144,217,0.08);border:1.5px solid rgba(74,144,217,0.25);border-radius:8px;font-size:0.82rem;color:var(--accent);cursor:pointer;">
+          🎓 Student Demo
+        </button>
+        <button class="demo-fill-btn" data-role="trainer" style="padding:11px;background:rgba(201,168,76,0.08);border:1.5px solid rgba(201,168,76,0.25);border-radius:8px;font-size:0.82rem;color:#a07a20;cursor:pointer;">
+          👨‍🏫 Trainer Demo
+        </button>
+      </div>
+
+      <div class="auth-switch">Don't have an account? <a href="register.html">Create one free</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Redirect if already logged in
+  (function() {
+    const s = sessionStorage.getItem('av_session') || localStorage.getItem('av_last_user');
+    if (s) {
+      try {
+        const u = JSON.parse(s);
+        if (u && u.type) {
+          location.href = u.type === 'trainer' ? 'trainer-dashboard.html' : 'student-dashboard.html';
+        }
+      } catch(e) {}
+    }
+  })();
+
+  let selectedType = 'student';
+
+  // Account type toggle
+  document.querySelectorAll('#type-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#type-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedType = btn.dataset.type;
+    });
+  });
+
+  // Demo fill buttons
+  document.querySelectorAll('.demo-fill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const role = btn.dataset.role;
+      selectedType = role;
+      document.querySelectorAll('#type-toggle button').forEach(b => {
+        b.classList.toggle('active', b.dataset.type === role);
+      });
+      document.getElementById('login-email').value    = role === 'trainer' ? 'trainer@aspire.com' : 'student@aspire.com';
+      document.getElementById('login-password').value = 'demo123';
+      ['login-email','login-password'].forEach(id => {
+        document.getElementById(id).style.borderColor = 'var(--gold)';
+        setTimeout(() => document.getElementById(id).style.borderColor = '', 1500);
+      });
+    });
+  });
+
+  // Login handler
+  async function doLogin() {
+    const email    = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    const errEl    = document.getElementById('login-error');
+    const okEl     = document.getElementById('login-success');
+
+    errEl.style.display = 'none';
+    okEl.style.display  = 'none';
+    ['login-email','login-password'].forEach(id => document.getElementById(id).style.borderColor = '');
+
+    if (!email) {
+      document.getElementById('login-email').style.borderColor = 'var(--danger)';
+      errEl.innerHTML = '❌ Please enter your email address.';
+      errEl.style.display = 'flex'; return;
+    }
+    if (!password) {
+      document.getElementById('login-password').style.borderColor = 'var(--danger)';
+      errEl.innerHTML = '❌ Please enter your password.';
+      errEl.style.display = 'flex'; return;
+    }
+
+    const result = await AV_DB.login(email, password, selectedType);
+
+    if (!result.success) {
+      errEl.innerHTML = '❌ ' + result.message;
+      errEl.style.display = 'flex';
+      return;
+    }
+
+    okEl.style.display = 'flex';
+    document.getElementById('login-btn').textContent = 'Redirecting...';
+    document.getElementById('login-btn').disabled = true;
+
+    setTimeout(() => {
+      location.href = result.user.type === 'trainer' ? 'trainer-dashboard.html' : 'student-dashboard.html';
+    }, 900);
+  }
+
+  document.getElementById('login-btn').addEventListener('click', doLogin);
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+</body>
+</html>

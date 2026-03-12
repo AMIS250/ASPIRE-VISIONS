@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Database Setup — ASPIRE VISIONS LMS</title>
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    body { background: var(--off-white); font-family: var(--font-body); padding: 40px 20px; }
+    .setup-card { max-width: 760px; margin: 0 auto; background: var(--white); border-radius: 16px; padding: 40px; box-shadow: var(--shadow-md); }
+    h1 { font-family: var(--font-display); color: var(--primary); margin-bottom: 8px; }
+    .badge { display:inline-block; padding:3px 12px; border-radius:20px; font-size:0.78rem; font-weight:600; margin-bottom:24px; }
+    .badge.ok  { background:#D1FAE5; color:#065F46; }
+    .badge.err { background:#FEE2E2; color:#991B1B; }
+    .badge.warn{ background:#FEF3C7; color:#92400E; }
+    .step { background: var(--gray-100); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+    .step h3 { color: var(--primary); margin-bottom: 8px; font-size: 1rem; }
+    .step p, .step li { color: var(--gray-600); font-size: 0.9rem; line-height: 1.7; }
+    .step ol { padding-left: 20px; }
+    code { background: var(--primary); color: var(--gold); padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 0.9rem; }
+    .btn-check { background: var(--gold); color: var(--primary); padding: 12px 28px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; border: none; margin-top: 8px; }
+    .btn-check:hover { background: var(--gold-light); }
+    #status-result { margin-top: 20px; padding: 16px 20px; border-radius: 8px; display: none; font-size: 0.9rem; }
+    .demo-creds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .cred-card { background: var(--gold-pale); border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; padding: 14px; }
+    .cred-card strong { color: var(--primary); display: block; margin-bottom: 6px; }
+    .cred-card small { color: var(--gray-600); font-size: 0.82rem; display: block; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="setup-card">
+    <h1>🎓 ASPIRE VISIONS LMS</h1>
+    <p style="color:var(--gray-400);margin-bottom:24px;">Database Setup & Status Checker</p>
+
+    <div class="step">
+      <h3>Step 1 — Make sure XAMPP is running</h3>
+      <ol>
+        <li>Open <strong>XAMPP Control Panel</strong></li>
+        <li>Click <strong>Start</strong> next to <strong>Apache</strong></li>
+        <li>Click <strong>Start</strong> next to <strong>MySQL</strong></li>
+        <li>Both should show green</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3>Step 2 — Create the database</h3>
+      <ol>
+        <li>Open <a href="http://localhost/phpmyadmin" target="_blank" style="color:var(--accent)">localhost/phpmyadmin</a></li>
+        <li>Click <strong>"New"</strong> in the left panel</li>
+        <li>Database name: <code>aspire_visions</code> → Click <strong>Create</strong></li>
+        <li>Click the <code>aspire_visions</code> database in the left panel</li>
+        <li>Click <strong>"Import"</strong> tab at the top</li>
+        <li>Click <strong>"Choose File"</strong> → select <code>php/setup_database.sql</code> from this folder</li>
+        <li>Click <strong>"Go"</strong> at the bottom</li>
+        <li>You should see: "Import has been successfully finished"</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3>Step 3 — Check connection</h3>
+      <p style="margin-bottom:12px">Click the button below to test if the database is connected and ready:</p>
+      <button class="btn-check" onclick="checkDB()">🔍 Check Database Status</button>
+      <div id="status-result"></div>
+    </div>
+
+    <div class="step">
+      <h3>🔑 Demo Login Credentials</h3>
+      <p style="margin-bottom:12px;">Use these after setup is complete:</p>
+      <div class="demo-creds">
+        <div class="cred-card">
+          <strong>🎓 Student Account</strong>
+          <small>Email: student@aspire.com<br>Password: demo123<br>Select "Student" toggle</small>
+        </div>
+        <div class="cred-card">
+          <strong>👨‍🏫 Trainer Account</strong>
+          <small>Email: trainer@aspire.com<br>Password: demo123<br>Select "Trainer" toggle</small>
+        </div>
+      </div>
+      <p style="margin-top:12px;color:var(--gray-400);font-size:0.83rem;">
+        Trainer registration code: <code>ASPIRE2024</code>
+      </p>
+    </div>
+
+    <div style="text-align:center;margin-top:24px;">
+      <a href="index.html" style="background:var(--primary);color:var(--white);padding:14px 40px;border-radius:8px;font-weight:600;display:inline-block;">
+        Go to Login Page →
+      </a>
+    </div>
+  </div>
+
+<script>
+async function checkDB() {
+  const el = document.getElementById('status-result');
+  el.style.display = 'block';
+  el.style.background = '#FEF3C7';
+  el.style.color = '#92400E';
+  el.innerHTML = '⏳ Checking database...';
+
+  try {
+    const res  = await fetch('php/db_status.php');
+    const json = await res.json();
+
+    if (json.status === 'ok' && json.ready) {
+      el.style.background = '#D1FAE5'; el.style.color = '#065F46';
+      el.innerHTML = `✅ <strong>Database connected!</strong><br>
+        Tables: ${json.table_count} | Users: ${json.user_count}<br>
+        <strong>${json.next_step}</strong>`;
+    } else if (json.status === 'ok') {
+      el.style.background = '#FEF3C7'; el.style.color = '#92400E';
+      el.innerHTML = `⚠️ Connected but not fully set up.<br><strong>${json.next_step}</strong>`;
+    } else {
+      el.style.background = '#FEE2E2'; el.style.color = '#991B1B';
+      el.innerHTML = `❌ <strong>${json.message}</strong><br>${json.fix || ''}`;
+    }
+  } catch(e) {
+    el.style.background = '#FEE2E2'; el.style.color = '#991B1B';
+    el.innerHTML = `❌ <strong>Cannot reach PHP.</strong><br>
+      Make sure Apache is running in XAMPP and you are accessing this via<br>
+      <strong>http://localhost/aspire-visions/setup.html</strong><br>
+      (not by double-clicking the file)`;
+  }
+}
+</script>
+</body>
+</html>

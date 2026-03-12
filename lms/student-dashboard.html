@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — ASPIRE VISIONS LMS</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader-overlay">
+  <div class="loader-logo">
+    <div class="loader-logo-icon">🎓</div>
+    <div class="loader-logo-text"><h1>ASPIRE VISIONS</h1><span>Learning Management System</span></div>
+  </div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <p class="loader-text">Loading your portal...</p>
+</div>
+
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="main-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text">
+          <h3>ASPIRE VISIONS</h3>
+          <span>Student Portal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="user-avatar-initials">AJ</div>
+      <div class="user-info">
+        <div class="user-name" id="student-name-display">Alex Johnson</div>
+        <div class="user-role">Student</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main Menu</div>
+      <div class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">🏠</span> Dashboard
+      </div>
+      <div class="nav-item" data-page="books">
+        <span class="nav-icon">📚</span> Books Library
+      </div>
+      <div class="nav-item" data-page="learning">
+        <span class="nav-icon">🎓</span> Learning
+        <span class="nav-badge">4</span>
+      </div>
+      <div class="nav-item" data-page="exam">
+        <span class="nav-icon">🧪</span> Exam Simulation
+      </div>
+      <div class="nav-item" data-page="group">
+        <span class="nav-icon">👥</span> Group Work
+        <span class="nav-badge">1</span>
+      </div>
+      <div class="nav-item" data-page="meetings">
+        <span class="nav-icon">📹</span> Live Meetings
+        <span class="nav-badge">2</span>
+      </div>
+      <div class="nav-item" data-page="assignments">
+        <span class="nav-icon">📝</span> Assignments
+        <span class="nav-badge">3</span>
+      </div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item" data-page="profile">
+        <span class="nav-icon">👤</span> My Profile
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="logout()">
+        <span>🚪</span> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <button id="sidebar-toggle">☰</button>
+        <div>
+          <h2 id="topbar-title">Dashboard</h2>
+          <p id="topbar-sub">Welcome back!</p>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div class="search-bar" style="width:220px;">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search courses...">
+        </div>
+        <div style="position:relative;">
+          <button class="top-bar-action" id="notif-btn">
+            🔔
+            <span class="notif-dot"></span>
+          </button>
+          <div class="notif-dropdown" id="notif-dropdown">
+            <div class="notif-dd-header">
+              <h4>Notifications</h4>
+              <a href="#" class="text-sm text-gold">Mark all read</a>
+            </div>
+            <div class="notif-item notif-unread">
+              <div class="notif-item-icon meeting">📹</div>
+              <div class="notif-item-text">
+                <h5>Live Meeting in 30 mins</h5>
+                <p>Digital Marketing Fundamentals · 3:00 PM</p>
+              </div>
+            </div>
+            <div class="notif-item notif-unread">
+              <div class="notif-item-icon grade">✅</div>
+              <div class="notif-item-text">
+                <h5>Assignment Graded</h5>
+                <p>Chapter 1 Report · Grade: A · Score: 95/100</p>
+              </div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-item-icon assignment">📝</div>
+              <div class="notif-item-text">
+                <h5>New Assignment Posted</h5>
+                <p>Chapter 2 Analysis · Due: Jan 20, 2024</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="user-avatar" style="width:36px;height:36px;font-size:14px;cursor:pointer;" onclick="navigateTo('profile')">AJ</div>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <div class="page-section" id="page-dashboard">
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h1>Good morning, <span id="banner-name">Alex!</span> 👋</h1>
+            <p>You have 2 pending assignments and a live meeting at 3:00 PM today. Keep up the great work!</p>
+          </div>
+          <div class="welcome-actions">
+            <button class="btn-gold" onclick="navigateTo('learning')">Continue Learning</button>
+            <button class="btn-outline-white" onclick="navigateTo('exam')">Take Exam</button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon blue">📖</div>
+            <div class="stat-value" data-count="68" data-suffix="%">0%</div>
+            <div class="stat-label">Overall Progress</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon gold">🧪</div>
+            <div class="stat-value" data-count="85" data-suffix="%">0%</div>
+            <div class="stat-label">Avg. Exam Score</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">✅</div>
+            <div class="stat-value" data-count="12">0</div>
+            <div class="stat-label">Assignments Done</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">⏰</div>
+            <div class="stat-value" data-count="2">0</div>
+            <div class="stat-label">Due This Week</div>
+          </div>
+        </div>
+
+        <div class="modules-grid">
+          <div class="module-card books" data-nav="books">
+            <div class="module-icon">📚</div>
+            <div class="module-title">Books Library</div>
+            <div class="module-desc">Access course materials, reference books, and digital resources assigned by your trainer.</div>
+            <div class="module-meta">
+              <span class="module-badge">18 Books</span>
+              <span class="module-arrow">→</span>
+            </div>
+          </div>
+          <div class="module-card learning" data-nav="learning">
+            <div class="module-icon">🎓</div>
+            <div class="module-title">Learning</div>
+            <div class="module-desc">Study structured chapters with notes, trainer videos, and end-of-chapter quizzes.</div>
+            <div class="module-meta">
+              <span class="module-badge">4 Chapters</span>
+              <span class="module-arrow">→</span>
+            </div>
+          </div>
+          <div class="module-card exam" data-nav="exam">
+            <div class="module-icon">🧪</div>
+            <div class="module-title">Exam Simulation</div>
+            <div class="module-desc">Practice with timed MCQ exams, view your results, and print grade certificates.</div>
+            <div class="module-meta">
+              <span class="module-badge">10 Questions</span>
+              <span class="module-arrow">→</span>
+            </div>
+          </div>
+          <div class="module-card group" data-nav="group">
+            <div class="module-icon">👥</div>
+            <div class="module-title">Group Work</div>
+            <div class="module-desc">Collaborate with classmates in real-time virtual rooms, chat with peers & submit projects.</div>
+            <div class="module-meta">
+              <span class="module-badge">1 Active</span>
+              <span class="module-arrow">→</span>
+            </div>
+          </div>
+          <div class="module-card meetings" data-nav="meetings">
+            <div class="module-icon">📹</div>
+            <div class="module-title">Live Meetings</div>
+            <div class="module-desc">Join scheduled live sessions, access past recordings, and get notified of upcoming classes.</div>
+            <div class="module-meta">
+              <span class="module-badge">2 Upcoming</span>
+              <span class="module-arrow">→</span>
+            </div>
+          </div>
+          <div class="module-card assignments" data-nav="assignments">
+            <div class="module-icon">📝</div>
+            <div class="module-title">Assignments</div>
+            <div class="module-desc">View assigned tasks, submit your work, and track grades and trainer feedback.</div>
+            <div class="module-meta">
+              <span class="module-badge">3 Pending</span>
+              <span class="module-arrow">→</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-section">
+          <div class="section-header">
+            <h3 class="section-title">📈 Learning Progress</h3>
+            <a href="#" class="section-link" onclick="navigateTo('learning')">View All →</a>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-name">Chapter 1: Introduction to Learning Management</span>
+              <span class="progress-pct">100%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" data-width="100%" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-name">Chapter 2: Digital Learning Strategies</span>
+              <span class="progress-pct">75%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill blue" data-width="75%" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-name">Chapter 3: Assessment & Evaluation Methods</span>
+              <span class="progress-pct">45%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill green" data-width="45%" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-name">Chapter 4: Collaborative Learning Techniques</span>
+              <span class="progress-pct">10%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" data-width="10%" style="width:0%;background:var(--gray-300)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== BOOKS ===================== -->
+      <div class="page-section hidden" id="page-books">
+        <div class="section-header mb-6">
+          <h3 class="section-title">📚 Books & Resources Library</h3>
+          <div class="search-bar" style="width:240px;">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Search books...">
+          </div>
+        </div>
+        <div class="books-grid">
+          <div class="book-card">
+            <div class="book-cover blue"><span>📘</span><div class="book-cover-lines"><div class="book-cover-title">Learning Management Fundamentals</div></div></div>
+            <div class="book-info"><div class="book-author">Dr. Sarah Williams</div><div class="book-title">Learning Management Fundamentals</div><span class="book-tag">Core</span></div>
+          </div>
+          <div class="book-card">
+            <div class="book-cover gold"><span>📙</span><div class="book-cover-lines"><div class="book-cover-title">Digital Education Strategies</div></div></div>
+            <div class="book-info"><div class="book-author">Prof. James Carter</div><div class="book-title">Digital Education Strategies</div><span class="book-tag">Elective</span></div>
+          </div>
+          <div class="book-card">
+            <div class="book-cover green"><span>📗</span><div class="book-cover-lines"><div class="book-cover-title">Assessment Methods in Education</div></div></div>
+            <div class="book-info"><div class="book-author">Dr. Lisa Park</div><div class="book-title">Assessment Methods</div><span class="book-tag">Reference</span></div>
+          </div>
+          <div class="book-card">
+            <div class="book-cover purple"><span>📓</span><div class="book-cover-lines"><div class="book-cover-title">Collaborative Learning Design</div></div></div>
+            <div class="book-info"><div class="book-author">M. Thompson</div><div class="book-title">Collaborative Learning</div><span class="book-tag">Supplementary</span></div>
+          </div>
+          <div class="book-card">
+            <div class="book-cover red"><span>📕</span><div class="book-cover-lines"><div class="book-cover-title">Instructional Design Principles</div></div></div>
+            <div class="book-info"><div class="book-author">Prof. A. Morrison</div><div class="book-title">Instructional Design</div><span class="book-tag">Advanced</span></div>
+          </div>
+          <div class="book-card">
+            <div class="book-cover blue"><span>📔</span><div class="book-cover-lines"><div class="book-cover-title">Educational Technology Handbook</div></div></div>
+            <div class="book-info"><div class="book-author">Ed. R. Nguyen</div><div class="book-title">EdTech Handbook</div><span class="book-tag">Reference</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== LEARNING ===================== -->
+      <div class="page-section hidden" id="page-learning">
+        <!-- Chapters List -->
+        <div id="chapters-view"><div id="chapters-list">
+          <div class="section-header mb-6">
+            <h3 class="section-title">🎓 Course Chapters</h3>
+            <span class="text-sm text-gray">4 chapters · 3 completed</span>
+          </div>
+          <div class="chapters-grid">
+            <div class="chapter-card" data-chapter="1">
+              <div class="chapter-card-header">
+                <div class="chapter-num">Chapter 01</div>
+                <div class="chapter-title">Introduction to Learning Management</div>
+                <div class="chapter-status done">✓</div>
+              </div>
+              <div class="chapter-card-body">
+                <div class="chapter-progress-wrap">
+                  <div class="progress-header"><span class="text-xs text-gray">Progress</span><span class="text-xs text-gold">100%</span></div>
+                  <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="100%" style="width:100%"></div></div>
+                </div>
+                <div class="chapter-meta"><span>📄 4 Sub-chapters</span><span>⏱ 45 min</span><span>📝 Quiz</span></div>
+              </div>
+            </div>
+            <div class="chapter-card" data-chapter="2">
+              <div class="chapter-card-header">
+                <div class="chapter-num">Chapter 02</div>
+                <div class="chapter-title">Digital Learning Strategies</div>
+                <div class="chapter-status inprogress">●</div>
+              </div>
+              <div class="chapter-card-body">
+                <div class="chapter-progress-wrap">
+                  <div class="progress-header"><span class="text-xs text-gray">Progress</span><span class="text-xs text-gold">75%</span></div>
+                  <div class="progress-bar-wrap"><div class="progress-bar-fill blue" data-width="75%" style="width:75%"></div></div>
+                </div>
+                <div class="chapter-meta"><span>📄 5 Sub-chapters</span><span>⏱ 60 min</span><span>📝 Quiz</span></div>
+              </div>
+            </div>
+            <div class="chapter-card" data-chapter="3">
+              <div class="chapter-card-header">
+                <div class="chapter-num">Chapter 03</div>
+                <div class="chapter-title">Assessment & Evaluation Methods</div>
+                <div class="chapter-status inprogress">●</div>
+              </div>
+              <div class="chapter-card-body">
+                <div class="chapter-progress-wrap">
+                  <div class="progress-header"><span class="text-xs text-gray">Progress</span><span class="text-xs text-gold">45%</span></div>
+                  <div class="progress-bar-wrap"><div class="progress-bar-fill green" data-width="45%" style="width:45%"></div></div>
+                </div>
+                <div class="chapter-meta"><span>📄 4 Sub-chapters</span><span>⏱ 50 min</span><span>📝 Quiz</span></div>
+              </div>
+            </div>
+            <div class="chapter-card" data-chapter="4">
+              <div class="chapter-card-header">
+                <div class="chapter-num">Chapter 04</div>
+                <div class="chapter-title">Collaborative Learning Techniques</div>
+                <div class="chapter-status locked">🔒</div>
+              </div>
+              <div class="chapter-card-body">
+                <div class="chapter-progress-wrap">
+                  <div class="progress-header"><span class="text-xs text-gray">Progress</span><span class="text-xs text-gold">0%</span></div>
+                  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:0%;background:var(--gray-200)"></div></div>
+                </div>
+                <div class="chapter-meta"><span>📄 6 Sub-chapters</span><span>⏱ 75 min</span><span>📝 Quiz</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter View (hidden by default) -->
+        </div><div id="chapter-view" class="hidden">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+            <button onclick="backToChapters()" style="display:flex;align-items:center;gap:6px;padding:8px 16px;background:var(--gray-100);border-radius:6px;font-size:0.875rem;color:var(--gray-600);">← Back to Chapters</button>
+            <h3 id="chapter-view-title" class="section-title">Chapter 1</h3>
+          </div>
+
+          <div class="chapter-layout">
+            <!-- Sub-chapters sidebar -->
+            <div class="subchapter-sidebar" id="subchapter-sidebar">
+              <div class="subchapter-sidebar-header">
+                <h3>Sub-chapters</h3>
+              </div>
+              <div class="subchapter-item active" data-sub="intro"><span class="sc-icon">📄</span> 1.1 Introduction</div>
+              <div class="subchapter-item" data-sub="concepts"><span class="sc-icon">💡</span> 1.2 Core Concepts</div>
+              <div class="subchapter-item" data-sub="practice"><span class="sc-icon">🔧</span> 1.3 Practical Applications</div>
+              <div class="subchapter-item done" data-sub="summary"><span class="sc-icon">✅</span> 1.4 Summary</div>
+            </div>
+
+            <!-- Content area -->
+            <div class="chapter-content-area">
+              <div class="content-section-title">1.1 Introduction</div>
+              <div class="content-body" id="chapter-content-body">
+                <h3>Welcome to this Chapter</h3>
+                <p>This introductory section covers the foundational concepts you'll need to understand before diving deeper into the material. Take your time reading through each section and make notes as you go.</p>
+                <p>Learning is most effective when you engage actively with the content — don't just read, but question, reflect, and connect ideas to what you already know.</p>
+                <h3>Key Objectives</h3>
+                <ul>
+                  <li>Understand the core principles of learning management</li>
+                  <li>Identify different learning styles and strategies</li>
+                  <li>Apply best practices in educational settings</li>
+                </ul>
+              </div>
+
+              <!-- Trainer Video Section -->
+              <div class="video-section">
+                <h3>🎥 Trainer Video</h3>
+                <div class="video-player" onclick="this.querySelector('video') ? null : loadVideo(this)">
+                  <div class="video-placeholder">
+                    <div class="video-play-btn">▶</div>
+                    <p style="color:rgba(255,255,255,0.7);font-size:0.875rem;">Chapter 1.1 - Introduction Video</p>
+                    <p style="color:rgba(255,255,255,0.4);font-size:0.78rem;">by Dr. Sarah Williams · 12:45</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chapter Quiz -->
+              <div class="quiz-section">
+                <div class="quiz-header">
+                  <div class="quiz-icon">❓</div>
+                  <div>
+                    <h3>Quick Quiz — Chapter 1.1</h3>
+                    <p class="text-sm text-gray">Test your understanding before moving on</p>
+                  </div>
+                </div>
+                <div class="quiz-question">What is the primary purpose of an LMS (Learning Management System)?</div>
+                <div class="quiz-options">
+                  <div class="quiz-option" onclick="selectQuizOption(this, false)">
+                    <div class="quiz-circle"></div>
+                    <span>To replace teachers entirely</span>
+                  </div>
+                  <div class="quiz-option" onclick="selectQuizOption(this, true)">
+                    <div class="quiz-circle"></div>
+                    <span>To organize, deliver, and track educational content</span>
+                  </div>
+                  <div class="quiz-option" onclick="selectQuizOption(this, false)">
+                    <div class="quiz-circle"></div>
+                    <span>To manage school finances</span>
+                  </div>
+                  <div class="quiz-option" onclick="selectQuizOption(this, false)">
+                    <div class="quiz-circle"></div>
+                    <span>To create social media profiles for students</span>
+                  </div>
+                </div>
+                <button class="btn-gold" style="padding:10px 24px;" onclick="checkQuiz()">Check Answer</button>
+                <div id="quiz-feedback" class="hidden" style="margin-top:12px;padding:10px 14px;border-radius:6px;font-size:0.875rem;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== EXAM ===================== -->
+      <div class="page-section hidden" id="page-exam">
+        <div id="exam-start-screen">
+          <div style="max-width:600px;margin:0 auto;text-align:center;padding:60px 20px;">
+            <div style="font-size:64px;margin-bottom:24px;">🧪</div>
+            <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--primary);margin-bottom:12px;">Exam Simulation</h2>
+            <p style="color:var(--gray-400);margin-bottom:32px;line-height:1.7;">This simulation contains <strong>10 multiple choice questions</strong>. You have <strong>10 minutes</strong> to complete it. Your results will be shown immediately after submission.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;">
+              <div class="card text-center"><div style="font-size:24px;margin-bottom:8px;">📋</div><div class="font-bold">10</div><div class="text-sm text-gray">Questions</div></div>
+              <div class="card text-center"><div style="font-size:24px;margin-bottom:8px;">⏱</div><div class="font-bold">10 min</div><div class="text-sm text-gray">Time Limit</div></div>
+              <div class="card text-center"><div style="font-size:24px;margin-bottom:8px;">🎯</div><div class="font-bold">MCQ</div><div class="text-sm text-gray">Format</div></div>
+            </div>
+            <button class="btn-gold" style="padding:14px 48px;font-size:1rem;" onclick="startExam()">Start Exam →</button>
+          </div>
+        </div>
+
+        <div id="exam-questions" class="hidden">
+          <div class="exam-container">
+            <div class="exam-header-bar">
+              <div>
+                <div class="exam-title">📋 Exam Simulation</div>
+                <div class="text-sm text-gray" id="exam-q-num">Question 1 of 10</div>
+              </div>
+              <div class="exam-timer" id="exam-timer">⏱ 10:00</div>
+            </div>
+            <div class="exam-progress-bar">
+              <div class="exam-progress-fill" id="exam-progress-fill" style="width:10%"></div>
+            </div>
+            <div class="exam-card">
+              <div class="exam-q-num" id="exam-q-num">Question 1 of 10</div>
+              <div class="exam-question" id="exam-question-text"></div>
+              <div class="exam-options" id="exam-options"></div>
+            </div>
+            <div class="exam-nav">
+              <button class="btn-exam-nav btn-exam-prev" id="btn-prev-q" onclick="prevQuestion()" disabled>‹ Previous</button>
+              <span class="exam-q-counter" id="exam-counter">1 / 10</span>
+              <button class="btn-exam-nav btn-exam-next" id="btn-next-q" onclick="nextQuestion()">Next ›</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="exam-results" class="hidden">
+          <div class="results-card">
+            <div class="results-score-circle" style="--score-pct:0deg">
+              <div class="results-score-inner">
+                <div class="results-pct" id="res-score-pct">0%</div>
+                <div class="results-pct-label">Score</div>
+              </div>
+            </div>
+            <div class="results-title" id="res-title">Results</div>
+            <div class="results-subtitle" id="res-subtitle">Exam completed!</div>
+            <div class="results-stats">
+              <div class="result-stat">
+                <div class="result-stat-val text-success" id="res-correct">0</div>
+                <div class="result-stat-lbl">Correct</div>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat-val text-danger" id="res-wrong">0</div>
+                <div class="result-stat-lbl">Wrong</div>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat-val" id="res-total">0</div>
+                <div class="result-stat-lbl">Total</div>
+              </div>
+            </div>
+            <div style="background:var(--gold-pale);border-radius:8px;padding:16px;margin-bottom:24px;">
+              <strong>Final Grade: </strong> <span id="res-grade" style="font-size:1.4rem;color:var(--gold);font-weight:700;"></span>
+            </div>
+            <div class="results-actions">
+              <button class="btn-gold" onclick="printResults()">🖨 Print PDF Certificate</button>
+              <button class="btn-secondary" onclick="retakeExam()">🔄 Retake Exam</button>
+              <button class="btn-secondary" onclick="navigateTo('dashboard')">🏠 Dashboard</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== GROUP WORK ===================== -->
+      <div class="page-section hidden" id="page-group">
+        <div class="section-header mb-6">
+          <div>
+            <h3 class="section-title">👥 Group Work — Project Alpha</h3>
+            <p class="text-sm text-gray">Members: Alex J., Sarah K., Mike R., Carol D. · Due: Jan 25, 2024</p>
+          </div>
+          <div class="flex gap-3">
+            <button class="add-content-btn" onclick="addStickyNote()">📌 Add Note</button>
+            <button class="add-content-btn gold" onclick="submitGroupWork()">📤 Submit Project</button>
+          </div>
+        </div>
+
+        <div class="group-layout">
+          <!-- Whiteboard -->
+          <div>
+            <div class="group-board">
+              <div class="group-board-toolbar">
+                <button class="toolbar-btn active" title="Pointer">🖱</button>
+                <button class="toolbar-btn" title="Draw" onclick="setTool('draw')">✏️</button>
+                <button class="toolbar-btn" title="Text" onclick="setTool('text')">T</button>
+                <button class="toolbar-btn" title="Sticky Note" onclick="addStickyNote()">📌</button>
+                <button class="toolbar-btn" title="Clear" onclick="clearCanvas()" style="margin-left:auto;">🗑</button>
+              </div>
+              <div class="group-canvas" id="group-canvas" style="min-height:420px;position:relative;">
+                <div class="canvas-sticky" style="left:30px;top:30px;" contenteditable="true">📌 Research Sources<br>- Wikipedia overview<br>- 3 journal articles</div>
+                <div class="canvas-sticky" style="left:220px;top:80px;background:#C8E6C9;" contenteditable="true">✅ Task Split<br>Alex: Introduction<br>Sarah: Analysis</div>
+                <div class="canvas-sticky" style="left:400px;top:40px;background:#BBDEFB;" contenteditable="true">💡 Ideas<br>Add infographic<br>Use case studies</div>
+              </div>
+            </div>
+
+            <!-- Ask Lecturer -->
+            <div class="card mt-4">
+              <h4 style="font-size:0.95rem;font-weight:600;color:var(--primary);margin-bottom:16px;">❓ Ask Your Lecturer</h4>
+              <textarea class="form-input" placeholder="Type your question to the trainer..." rows="3" style="resize:vertical;"></textarea>
+              <div class="flex gap-3 mt-3">
+                <button class="btn-gold" style="padding:10px 24px;">Send Question</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right sidebar -->
+          <div class="group-sidebar">
+            <!-- Group Members -->
+            <div class="card">
+              <h4 style="font-size:0.875rem;font-weight:600;color:var(--primary);margin-bottom:12px;">👥 Group Members</h4>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="flex gap-3" style="align-items:center;">
+                  <div class="user-avatar" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,var(--accent),var(--gold))">AJ</div>
+                  <div><div class="text-sm font-medium">Alex Johnson (You)</div><div class="text-xs text-success">● Online</div></div>
+                </div>
+                <div class="flex gap-3" style="align-items:center;">
+                  <div class="user-avatar" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,#9B59B6,#BB8FCE)">SK</div>
+                  <div><div class="text-sm font-medium">Sarah K.</div><div class="text-xs text-success">● Online</div></div>
+                </div>
+                <div class="flex gap-3" style="align-items:center;">
+                  <div class="user-avatar" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,#27AE60,#52C97B)">MR</div>
+                  <div><div class="text-sm font-medium">Mike R.</div><div class="text-xs text-gray">● Away</div></div>
+                </div>
+                <div class="flex gap-3" style="align-items:center;">
+                  <div class="user-avatar" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,#E74C3C,#FF6B6B)">CD</div>
+                  <div><div class="text-sm font-medium">Carol D.</div><div class="text-xs text-gray">○ Offline</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group Chat -->
+            <div class="group-chat-box">
+              <div class="chat-header">
+                <span class="online-dot"></span>
+                Group Chat
+                <span class="text-xs text-gray" style="margin-left:auto;">3 online</span>
+              </div>
+              <div class="chat-messages" id="group-chat-messages"></div>
+              <div class="chat-input-area">
+                <input class="chat-input" id="group-chat-input" placeholder="Type a message...">
+                <div class="chat-send" onclick="sendGroupMessage()">➤</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== MEETINGS ===================== -->
+      <div class="page-section hidden" id="page-meetings">
+        <!-- Notifications -->
+        <div class="notif-banner">
+          <div class="notif-banner-icon">🔔</div>
+          <div><h4>Upcoming Meeting: Digital Marketing Fundamentals</h4><p>Today at 3:00 PM · Trainer: Dr. Sarah Williams · Join 5 minutes early</p></div>
+          <button class="btn-join" style="margin-left:auto;white-space:nowrap;" onclick="window.open('#','_blank')">Join Now</button>
+        </div>
+        <div class="notif-banner missed">
+          <div class="notif-banner-icon">⚠️</div>
+          <div><h4>Missed Meeting: Chapter 2 Review Session</h4><p>Yesterday at 2:00 PM · Recording available below</p></div>
+        </div>
+
+        <div class="meetings-tabs">
+          <div class="meeting-tab active" onclick="filterMeetings('upcoming', this)">📅 Upcoming</div>
+          <div class="meeting-tab" onclick="filterMeetings('live', this)">🔴 Live Now</div>
+          <div class="meeting-tab" onclick="filterMeetings('past', this)">📼 Past Recordings</div>
+        </div>
+
+        <div id="meetings-list">
+          <div class="meeting-card" data-status="upcoming">
+            <div class="meeting-card-left">
+              <div class="meeting-icon upcoming">📅</div>
+              <div class="meeting-info">
+                <h4>Digital Marketing Fundamentals</h4>
+                <p>Today · 3:00 PM – 4:30 PM · Trainer: Dr. Sarah Williams</p>
+              </div>
+            </div>
+            <div class="meeting-card-right">
+              <span class="meeting-status upcoming">Upcoming</span>
+              <button class="btn-join" onclick="window.open('#','_blank')">Join Meeting</button>
+            </div>
+          </div>
+          <div class="meeting-card" data-status="upcoming">
+            <div class="meeting-card-left">
+              <div class="meeting-icon upcoming">📅</div>
+              <div class="meeting-info">
+                <h4>Chapter 3 Q&A Session</h4>
+                <p>Tomorrow · 10:00 AM – 11:00 AM · Trainer: Dr. Sarah Williams</p>
+              </div>
+            </div>
+            <div class="meeting-card-right">
+              <span class="meeting-status upcoming">Tomorrow</span>
+              <button class="btn-join" onclick="window.open('#','_blank')">Join Meeting</button>
+            </div>
+          </div>
+          <div class="meeting-card" data-status="past">
+            <div class="meeting-card-left">
+              <div class="meeting-icon past">📼</div>
+              <div class="meeting-info">
+                <h4>Chapter 2 Review Session</h4>
+                <p>Jan 12, 2024 · Duration: 1h 20m · Recording available</p>
+              </div>
+            </div>
+            <div class="meeting-card-right">
+              <span class="meeting-status past">Recorded</span>
+              <button class="btn-watch" onclick="window.open('#','_blank')">▶ Watch Recording</button>
+            </div>
+          </div>
+          <div class="meeting-card" data-status="past">
+            <div class="meeting-card-left">
+              <div class="meeting-icon past">📼</div>
+              <div class="meeting-info">
+                <h4>Chapter 1 Introduction</h4>
+                <p>Jan 8, 2024 · Duration: 45 min · Recording available</p>
+              </div>
+            </div>
+            <div class="meeting-card-right">
+              <span class="meeting-status past">Recorded</span>
+              <button class="btn-watch" onclick="window.open('#','_blank')">▶ Watch Recording</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== ASSIGNMENTS ===================== -->
+      <div class="page-section hidden" id="page-assignments">
+        <div class="section-header mb-6">
+          <h3 class="section-title">📝 Assignments</h3>
+          <span class="text-sm text-gray">3 pending · 12 completed</span>
+        </div>
+
+        <div class="tabs" id="assignments-tabs">
+          <div class="tab-btn active" data-tab="tab-pending">⏳ Pending (3)</div>
+          <div class="tab-btn" data-tab="tab-submitted">✅ Submitted (12)</div>
+          <div class="tab-btn" data-tab="tab-graded">📊 Graded (10)</div>
+        </div>
+
+        <div class="tab-content active" id="tab-pending">
+          <div class="assignments-list">
+            <div class="assignment-card">
+              <div class="assignment-header">
+                <div><div class="assignment-title">Chapter 2: Digital Learning Analysis Report</div><div class="assignment-meta">Posted by Dr. Sarah Williams · Jan 10, 2024</div></div>
+                <span class="assignment-priority high">High Priority</span>
+              </div>
+              <div class="assignment-desc">Write a 500-word analysis on how digital learning strategies have transformed modern education. Include at least 3 specific examples from the chapter readings and provide your own critical evaluation.</div>
+              <div class="assignment-footer">
+                <div class="assignment-due">📅 Due: <strong>January 20, 2024</strong></div>
+                <div class="assignment-actions">
+                  <button class="btn-view" onclick="openModal('submit-modal')">📋 View Details</button>
+                  <button class="btn-submit" onclick="openModal('submit-modal')">📤 Submit Work</button>
+                </div>
+              </div>
+            </div>
+            <div class="assignment-card">
+              <div class="assignment-header">
+                <div><div class="assignment-title">Group Project: Collaborative Learning Case Study</div><div class="assignment-meta">Posted by Dr. Sarah Williams · Jan 11, 2024</div></div>
+                <span class="assignment-priority medium">Medium</span>
+              </div>
+              <div class="assignment-desc">With your assigned group, analyze a real-world case study of collaborative learning in a corporate setting. Prepare a 10-slide presentation with your findings and recommendations.</div>
+              <div class="assignment-footer">
+                <div class="assignment-due">📅 Due: <strong>January 25, 2024</strong></div>
+                <div class="assignment-actions">
+                  <button class="btn-view" onclick="openModal('submit-modal')">📋 View Details</button>
+                  <button class="btn-submit" onclick="openModal('submit-modal')">📤 Submit Work</button>
+                </div>
+              </div>
+            </div>
+            <div class="assignment-card">
+              <div class="assignment-header">
+                <div><div class="assignment-title">Chapter 3: Assessment Design Exercise</div><div class="assignment-meta">Posted by Dr. Sarah Williams · Jan 13, 2024</div></div>
+                <span class="assignment-priority low">Low Priority</span>
+              </div>
+              <div class="assignment-desc">Design a sample assessment rubric for a hypothetical course in your field of interest. The rubric should cover at least 5 criteria with clear performance descriptors for each level.</div>
+              <div class="assignment-footer">
+                <div class="assignment-due">📅 Due: <strong>January 30, 2024</strong></div>
+                <div class="assignment-actions">
+                  <button class="btn-view" onclick="openModal('submit-modal')">📋 View Details</button>
+                  <button class="btn-submit" onclick="openModal('submit-modal')">📤 Submit Work</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-submitted">
+          <div class="card text-center" style="padding:48px;">
+            <div style="font-size:48px;margin-bottom:16px;">📤</div>
+            <p class="text-gray">12 assignments submitted · Awaiting grading</p>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-graded">
+          <div class="assignments-list">
+            <div class="assignment-card">
+              <div class="assignment-header">
+                <div><div class="assignment-title">Chapter 1 Introduction Report</div><div class="assignment-meta">Submitted: Jan 10, 2024</div></div>
+                <span class="grade-badge">A · 95/100</span>
+              </div>
+              <div class="assignment-desc">
+                <strong>Trainer's Comment:</strong> <em>"Excellent work, Alex! Your analysis was thorough and well-structured. The examples you chose were highly relevant and demonstrated a deep understanding of the material. Keep it up!"</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PROFILE ===================== -->
+      <div class="page-section hidden" id="page-profile">
+        <div style="max-width:680px;">
+          <div class="card mb-6">
+            <div class="flex gap-4 mb-6" style="align-items:center;">
+              <div class="user-avatar" style="width:72px;height:72px;font-size:28px;flex-shrink:0;">AJ</div>
+              <div>
+                <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--primary);">Alex Johnson</h3>
+                <p class="text-sm text-gray">Student · alex.johnson@email.com</p>
+                <p class="text-sm" style="color:var(--success);margin-top:4px;">● Active Member</p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" class="form-input" value="Alex"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" class="form-input" value="Johnson"></div>
+            </div>
+            <div class="form-group"><label>Email Address</label><input type="email" class="form-input" value="alex.johnson@email.com"></div>
+            <div class="form-group"><label>Phone Number</label><input type="tel" class="form-input" value="+1 234 567 8900"></div>
+            <button class="btn-gold" style="padding:12px 32px;" onclick="showToast('Profile updated successfully!','success')">Save Changes</button>
+          </div>
+          <div class="card">
+            <h4 style="font-size:1rem;font-weight:600;color:var(--primary);margin-bottom:20px;">🔒 Change Password</h4>
+            <div class="form-group"><label>Current Password</label><div class="input-wrap"><input type="password" class="form-input" placeholder="Enter current password"><span class="input-icon toggle-password">👁</span></div></div>
+            <div class="form-group"><label>New Password</label><div class="input-wrap"><input type="password" class="form-input" placeholder="Enter new password"><span class="input-icon toggle-password">👁</span></div></div>
+            <div class="form-group"><label>Confirm New Password</label><div class="input-wrap"><input type="password" class="form-input" placeholder="Confirm new password"><span class="input-icon toggle-password">👁</span></div></div>
+            <button class="btn-primary" style="width:auto;padding:12px 32px;" onclick="showToast('Password updated!','success')">Update Password</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end page-content -->
+  </main>
+</div>
+
+<!-- SUBMIT MODAL -->
+<div id="submit-modal" class="submit-modal-overlay hidden" onclick="if(event.target===this)closeModal('submit-modal')">
+  <div class="submit-modal">
+    <div class="modal-title">📤 Submit Assignment</div>
+    <div class="modal-subtitle">Upload your completed work for this assignment</div>
+    <div class="file-drop-area">
+      <input type="file" id="submit-file" style="display:none" accept=".pdf,.doc,.docx,.pptx,.zip">
+      <div class="file-drop-icon">📎</div>
+      <div class="file-drop-text">Drag & drop your file here, or <span>browse files</span></div>
+      <p style="font-size:0.75rem;color:var(--gray-400);margin-top:8px;">Supported: PDF, DOC, DOCX, PPTX, ZIP · Max 20MB</p>
+    </div>
+    <div class="form-group">
+      <label>Notes to Trainer (optional)</label>
+      <textarea class="form-input" rows="3" placeholder="Add any notes or comments about your submission..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('submit-modal')">Cancel</button>
+      <button class="btn-gold" style="padding:10px 28px;" onclick="submitAssignment()">Submit →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<button class="chatbot-btn" id="chatbot-toggle" title="Ask ASPIRE AI">🤖</button>
+<div class="chatbot-panel" id="chatbot-panel">
+  <div class="chatbot-header">
+    <div class="chatbot-title">
+      <div class="bot-icon">🤖</div>
+      <div><span>Aspire AI Assistant</span><small>Always here to help</small></div>
+    </div>
+    <span class="chatbot-close" id="chatbot-close">✕</span>
+  </div>
+  <div class="chatbot-messages" id="chatbot-messages">
+    <div class="bot-msg">
+      <div class="bot-name">🤖 Aspire AI</div>
+      <div class="bot-msg-bubble">Hi! I'm your ASPIRE VISIONS AI assistant. I can help you navigate the LMS, answer questions about your courses, assignments, exams, and more. What would you like to know? 😊</div>
+    </div>
+  </div>
+  <div class="chatbot-quick">
+    <button class="quick-btn">How do I submit an assignment?</button>
+    <button class="quick-btn">How does the exam work?</button>
+    <button class="quick-btn">How to join a meeting?</button>
+  </div>
+  <div class="chatbot-input-area">
+    <input type="text" class="chat-input" id="chatbot-input" placeholder="Ask me anything...">
+    <div class="chat-send" id="chatbot-send">➤</div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script>
+/* ── STUDENT DASHBOARD ──────────────────────────────────── */
+
+window.logout = function() { AV_DB.clearSession(); window.location.href='index.html'; };
+
+const user = AV_DB.requireAuth('student');
+if (!user) window.stop();
+
+const name      = ((user.firstName||'')+' '+(user.lastName||'')).trim()||'Student';
+const firstName = user.firstName||'Student';
+const initials  = ((user.firstName||'S')[0]+(user.lastName||'S')[0]).toUpperCase();
+document.getElementById('student-name-display').textContent = name;
+document.getElementById('user-avatar-initials').textContent = initials;
+document.getElementById('banner-name').textContent = firstName+'!';
+
+// ── ENROLLMENT CHECK ────────────────────────────────────
+let courseId = null;
+async function checkEnrollment() {
+  const r = await API.getCourseInfo();
+  if (r.success && r.data) {
+    courseId = r.data.id;
+    const el = document.getElementById('enrolled-course-name');
+    if (el) el.textContent = r.data.title;
+  } else {
+    // Not enrolled — show enroll prompt on dashboard
+    const banner = document.getElementById('enroll-banner');
+    if (banner) { banner.style.display='flex'; }
+  }
+}
+
+window.enrollInCourse = async function() {
+  const code = document.getElementById('enroll-code')?.value?.trim().toUpperCase();
+  if (!code) { showToast('Enter a course code','error'); return; }
+  const r = await API.enrollStudent(code);
+  if (r.success) {
+    courseId = r.course?.id;
+    closeModal('enroll-modal');
+    showToast(r.message||'Enrolled!','success');
+    document.getElementById('enroll-banner').style.display='none';
+    loadAll();
+  } else showToast(r.message||'Invalid code','error');
+};
+
+// ── ASSIGNMENT TABS ─────────────────────────────────────
+document.querySelectorAll('#assignments-tabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#assignments-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('#tab-pending,#tab-submitted,#tab-graded').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab)?.classList.add('active');
+  });
+});
+
+// ── LOAD ASSIGNMENTS ────────────────────────────────────
+async function loadAssignments() {
+  const r = await API.getAssignments();
+  if (!r.success) return;
+  const all       = r.data||[];
+  const pending   = all.filter(a => !a.submission_id);
+  const submitted = all.filter(a => a.submission_id && a.status==='submitted');
+  const graded    = all.filter(a => a.submission_id && a.status==='graded');
+  renderPending(pending);
+  renderSubmitted(submitted);
+  renderGraded(graded);
+  // Update dashboard stats
+  const pdEl = document.getElementById('stat-pending-count');
+  if (pdEl) pdEl.textContent = pending.length;
+}
+
+function card(inner) {
+  return `<div class="assignment-card">${inner}</div>`;
+}
+
+function renderPending(list) {
+  const el=document.getElementById('tab-pending'); if(!el) return;
+  el.innerHTML = list.length ? list.map(a=>card(`
+    <div class="assignment-header">
+      <div><div class="assignment-title">${a.title}</div>
+      <div class="assignment-meta">Posted by ${a.first_name||''} ${a.last_name||''} · Due: ${a.due_date||'No deadline'}</div></div>
+      <span class="assignment-priority ${a.priority||'medium'}">${a.priority||'medium'}</span>
+    </div>
+    <div class="assignment-desc">${a.description}</div>
+    <div class="assignment-footer">
+      <div class="assignment-due">📅 ${a.due_date||'No deadline'} · Max: ${a.max_score||100} pts</div>
+      <button class="btn-gold" style="padding:10px 20px" onclick="openSubmitModal(${a.id},'${(a.title||'').replace(/'/g,"\'")}')">Submit Work →</button>
+    </div>`)).join('')
+  : '<div class="card" style="padding:32px;text-align:center;color:var(--gray-400)">No pending assignments 🎉</div>';
+}
+
+function renderSubmitted(list) {
+  const el=document.getElementById('tab-submitted'); if(!el) return;
+  el.innerHTML = list.length ? list.map(a=>card(`
+    <div class="assignment-header">
+      <div><div class="assignment-title">${a.title}</div>
+      <div class="assignment-meta">Submitted · ${(a.submitted_at||'').split(' ')[0]}</div></div>
+      <span style="color:var(--warning);font-weight:600">⏳ Awaiting Grade</span>
+    </div>
+    <div class="assignment-desc">${a.description}</div>`)).join('')
+  : '<div class="card" style="padding:32px;text-align:center;color:var(--gray-400)">Nothing submitted yet.</div>';
+}
+
+function renderGraded(list) {
+  const el=document.getElementById('tab-graded'); if(!el) return;
+  el.innerHTML = list.length ? list.map(a=>card(`
+    <div class="assignment-header">
+      <div><div class="assignment-title">${a.title}</div>
+      <div class="assignment-meta">Score: <strong>${a.score}/${a.max_score||100}</strong> · Grade: <strong>${a.grade}</strong></div></div>
+      <span class="assignment-priority low">✓ Graded</span>
+    </div>
+    ${a.trainer_comment?`<div class="assignment-desc" style="background:var(--gold-pale);border-radius:8px;padding:12px">💬 <strong>Trainer feedback:</strong> ${a.trainer_comment}</div>`:''}`)).join('')
+  : '<div class="card" style="padding:32px;text-align:center;color:var(--gray-400)">No graded assignments yet.</div>';
+}
+
+// SUBMIT MODAL
+let _submitAid=null;
+window.openSubmitModal=function(aid,title){
+  _submitAid=aid;
+  const t=document.querySelector('#submit-modal .modal-title');
+  if(t) t.textContent='📝 Submit: '+title;
+  openModal('submit-modal');
+};
+window.submitAssignment=async function(){
+  if(!_submitAid) return;
+  const notes=document.getElementById('submit-notes')?.value||'';
+  const fileInput=document.getElementById('submit-file');
+  const fd=new FormData();
+  fd.append('assignment_id',_submitAid);
+  fd.append('notes',notes);
+  if(fileInput?.files[0]) fd.append('file',fileInput.files[0]);
+  const r=await API.submitAssignment(fd);
+  if(r.success){
+    closeModal('submit-modal');
+    document.getElementById('submit-notes').value='';
+    if(fileInput) fileInput.value='';
+    showToast('Assignment submitted! 🎉','success');
+    loadAssignments();
+  } else showToast(r.message||'Failed','error');
+};
+
+// ── MEETINGS ────────────────────────────────────────────
+async function loadMeetings() {
+  const r=await API.getMeetings(); if(!r.success) return;
+  const container=document.getElementById('meetings-list'); if(!container) return;
+  const list=r.data||[];
+  container.innerHTML = list.length ? list.map(m=>{
+    const isLive=m.status==='live', isUp=m.status==='upcoming';
+    const isPast=m.status==='past';
+    return `<div class="meeting-card" data-status="${m.status}">
+      <div class="meeting-card-header">
+        <div>
+          <div class="meeting-title">${isUp||isLive?'📹':'📼'} ${m.title}</div>
+          <div class="meeting-meta">${m.meeting_date||''} ${m.meeting_time?'at '+(m.meeting_time+'').slice(0,5):''} · ${m.first_name||''} ${m.last_name||''}</div>
+        </div>
+        <span class="meeting-status ${m.status}">${m.status}</span>
+      </div>
+      ${m.description?'<div class="meeting-desc">'+m.description+'</div>':''}
+      <div class="meeting-footer">
+        <button class="btn-${isPast?'watch':'join'}" onclick="window.open('${isPast?(m.recording_url||m.meeting_link):m.meeting_link}','_blank')">
+          ${isPast?'▶ Watch Recording':'Join Meeting →'}
+        </button>
+      </div>
+    </div>`;
+  }).join('')
+  : '<div class="card" style="padding:32px;text-align:center;color:var(--gray-400)">No meetings scheduled yet.</div>';
+}
+
+window.filterMeetings=function(status,btn){
+  document.querySelectorAll('.meeting-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.meeting-card').forEach(c=>{
+    c.style.display=(status==='all'||c.dataset.status===status)?'':'none';
+  });
+};
+
+// ── LEARNING ────────────────────────────────────────────
+let _chapters = [];
+async function loadLearning() {
+  const r=await API.getChapters(); if(!r.success) return;
+  _chapters = r.data||[];
+  const list=document.getElementById('chapters-list'); if(!list||!_chapters.length) return;
+  list.innerHTML = _chapters.map(c=>`
+    <div class="module-card chapter-card" onclick="openChapter(${c.id},this)" style="cursor:pointer">
+      <div class="module-icon">📖</div>
+      <div class="module-info">
+        <div class="module-title">${c.title}</div>
+        <div class="module-meta">${c.subchapter_count||0} sections · ${c.estimated_duration||''}</div>
+        <div style="margin-top:8px;height:6px;background:var(--gray-200);border-radius:4px">
+          <div style="width:${c.progress||0}%;height:100%;background:var(--gold);border-radius:4px;transition:width 0.4s"></div>
+        </div>
+        <div style="font-size:0.75rem;color:var(--gray-400);margin-top:4px">${c.progress||0}% complete</div>
+      </div>
+    </div>`).join('');
+
+  // Update overall progress stat
+  const totalPct = _chapters.reduce((s,c)=>s+(c.progress||0),0) / (_chapters.length||1);
+  const statEl = document.getElementById('stat-progress');
+  if(statEl) statEl.textContent = Math.round(totalPct)+'%';
+}
+
+window.openChapter=async function(id,el){
+  const r=await API.getChapter(id); if(!r.success) return;
+  const {chapter,subchapters,quiz}=r.data;
+
+  // Switch view
+  const chaptersView=document.getElementById('chapters-view');
+  const chapterView=document.getElementById('chapter-view');
+  if(chaptersView) chaptersView.style.display='none';
+  if(chapterView)  chapterView.style.display='block';
+
+  // Title
+  const titleEl=document.getElementById('chapter-view-title');
+  if(titleEl) titleEl.textContent=chapter?.title||'';
+
+  // Subchapter sidebar
+  const sidebar=document.getElementById('subchapter-sidebar');
+  if(sidebar) sidebar.innerHTML=(subchapters||[]).map((s,i)=>`
+    <div class="subchapter-item" data-id="${s.id}" onclick="showSubchapter(${JSON.stringify(s).replace(/"/g,"'")})">
+      ${i+1}. ${s.title}
+    </div>`).join('');
+
+  // Load first subchapter
+  if(subchapters?.[0]) showSubchapter(subchapters[0]);
+
+  // Load chapter quiz if exists
+  if(quiz?.length) loadChapterQuiz(quiz);
+
+  // Track progress (mark 50% on open, 100% on quiz complete)
+  API.updateProgress({chapter_id:id, progress_pct:50});
+  window._activeChapterId = id;
+  window._chapterQuiz = quiz||[];
+};
+
+window.showSubchapter=function(sub){
+  if(typeof sub==='string') sub=JSON.parse(sub.replace(/'/g,'"'));
+  document.querySelectorAll('#subchapter-sidebar .subchapter-item').forEach(i=>i.classList.remove('active'));
+  document.querySelector('#subchapter-sidebar [data-id="'+sub.id+'"]')?.classList.add('active');
+  const contentEl=document.getElementById('subchapter-content');
+  if(contentEl) contentEl.innerHTML=sub.content||'<p style="color:var(--gray-400)">Content coming soon.</p>';
+};
+
+window.backToChapters=function(){
+  document.getElementById('chapters-view').style.display='';
+  document.getElementById('chapter-view').style.display='none';
+};
+
+// Chapter-level quiz (inside learning section)
+function loadChapterQuiz(questions){
+  const quizEl=document.getElementById('chapter-quiz-section'); if(!quizEl) return;
+  quizEl.style.display='block';
+  const container=document.getElementById('chapter-quiz-questions'); if(!container) return;
+  container.innerHTML=questions.map((q,i)=>`
+    <div class="quiz-question-block" data-qi="${i}" data-correct="${q.correct_option}">
+      <div style="font-weight:600;margin-bottom:10px">${i+1}. ${q.question_text}</div>
+      ${[q.option_a,q.option_b,q.option_c,q.option_d].filter(Boolean).map((opt,j)=>`
+        <div class="quiz-option" onclick="selectChapterOption(this,${i},${j})">${['A','B','C','D'][j]}. ${opt}</div>`).join('')}
+      <div class="quiz-feedback hidden" id="chq-fb-${i}"></div>
+    </div>`).join('');
+}
+
+window.selectChapterOption=function(el,qi,chosen){
+  const block=document.querySelector('[data-qi="'+qi+'"]');
+  if(block.dataset.answered) return;
+  block.dataset.answered='1';
+  const correct=parseInt(block.dataset.correct);
+  block.querySelectorAll('.quiz-option').forEach((o,j)=>{
+    o.style.pointerEvents='none';
+    if(j===correct) o.classList.add('correct');
+    if(j===chosen&&chosen!==correct) o.classList.add('wrong');
+  });
+  const fb=document.getElementById('chq-fb-'+qi);
+  if(fb){fb.classList.remove('hidden');fb.style.color=chosen===correct?'var(--success)':'var(--danger)';fb.textContent=chosen===correct?'✅ Correct!':'❌ Incorrect.';}
+  // Check if all answered → mark chapter 100%
+  const allBlocks=document.querySelectorAll('.quiz-question-block');
+  const allDone=[...allBlocks].every(b=>b.dataset.answered);
+  if(allDone && window._activeChapterId) API.updateProgress({chapter_id:window._activeChapterId,progress_pct:100});
+};
+
+// ── EXAM (questions from DB) ────────────────────────────
+let _examQuestions=[], _examAnswers=[], _examTimer=null, _examSeconds=0;
+
+window.startExam=async function(){
+  const r=await API.getExamQuestions();
+  if(!r.success||!r.data?.length){
+    showToast('No exam questions available yet. Check back later.','error'); return;
+  }
+  _examQuestions=r.data;
+  _examAnswers=new Array(_examQuestions.length).fill(null);
+  document.getElementById('exam-start-screen')?.classList.add('hidden');
+  document.getElementById('exam-questions')?.classList.remove('hidden');
+  renderExam();
+  startExamTimer();
+};
+
+function renderExam(){
+  const container=document.getElementById('exam-questions-list'); if(!container) return;
+  container.innerHTML=_examQuestions.map((q,i)=>`
+    <div class="exam-question-block" id="eq-${i}" style="margin-bottom:28px;padding:20px;background:var(--gray-100);border-radius:12px">
+      <div style="font-weight:600;margin-bottom:12px;font-size:1rem">${i+1}. ${q.question_text}</div>
+      ${[q.option_a,q.option_b,q.option_c,q.option_d].filter(Boolean).map((opt,j)=>`
+        <div class="quiz-option" id="eq-${i}-${j}" onclick="selectExamAnswer(${i},${j})">
+          ${['A','B','C','D'][j]}. ${opt}
+        </div>`).join('')}
+    </div>`).join('');
+  // exam count
+  const countEl=document.getElementById('exam-q-count');
+  if(countEl) countEl.textContent=_examQuestions.length+' Questions';
+}
+
+window.selectExamAnswer=function(qi,chosen){
+  _examAnswers[qi]=chosen;
+  const block=document.getElementById('eq-'+qi);
+  block?.querySelectorAll('.quiz-option').forEach((o,j)=>{
+    o.classList.remove('selected');
+    if(j===chosen) o.classList.add('selected');
+  });
+};
+
+function startExamTimer(){
+  _examSeconds=0; clearInterval(_examTimer);
+  _examTimer=setInterval(()=>{
+    _examSeconds++;
+    const m=Math.floor(_examSeconds/60),s=_examSeconds%60;
+    const el=document.getElementById('exam-timer');
+    if(el) el.textContent=(m+'').padStart(2,'0')+':'+(s+'').padStart(2,'0');
+  },1000);
+}
+
+window.submitExam=async function(){
+  clearInterval(_examTimer);
+  const unanswered=_examAnswers.filter(a=>a===null).length;
+  if(unanswered>0 && !confirm(unanswered+' question(s) unanswered. Submit anyway?')) return;
+
+  let correct=0;
+  _examQuestions.forEach((q,i)=>{ if(_examAnswers[i]===q.correct_option) correct++; });
+  const score=Math.round((correct/_examQuestions.length)*100);
+  const grade=score>=90?'A':score>=80?'B':score>=70?'C':score>=60?'D':'F';
+
+  // Save to DB
+  await API.saveExamResult({score,correct_answers:correct,total_questions:_examQuestions.length,time_taken:_examSeconds});
+
+  // Show results
+  document.getElementById('exam-questions')?.classList.add('hidden');
+  const resEl=document.getElementById('exam-results');
+  if(resEl){
+    resEl.classList.remove('hidden');
+    const pctEl=resEl.querySelector('.results-score-big,.exam-final-score');
+    if(pctEl) pctEl.textContent=score+'%';
+    const gradeEl=resEl.querySelector('.results-grade,.exam-final-grade');
+    if(gradeEl) gradeEl.textContent=grade;
+    const detailEl=resEl.querySelector('.results-detail,.exam-correct-count');
+    if(detailEl) detailEl.textContent=correct+' / '+_examQuestions.length+' correct';
+    const timeEl=resEl.querySelector('.results-time,.exam-time-taken');
+    if(timeEl){const m=Math.floor(_examSeconds/60),s=_examSeconds%60;timeEl.textContent=(m+'').padStart(2,'0')+':'+(s+'').padStart(2,'0');}
+  }
+};
+
+window.retakeExam=function(){
+  document.getElementById('exam-results')?.classList.add('hidden');
+  document.getElementById('exam-start-screen')?.classList.remove('hidden');
+};
+
+// ── GROUP WORK ──────────────────────────────────────────
+window.submitGroupWork=function(){showToast('Group project submitted! 🎉','success');};
+window.clearCanvas=function(){document.getElementById('group-canvas')?.querySelectorAll('.canvas-sticky').forEach(n=>n.remove());};
+
+// ── PAGE SWITCHING ──────────────────────────────────────
+document.addEventListener('DOMContentLoaded',()=>{
+  const orig=window.navigateTo||(typeof navigateTo!=='undefined'?navigateTo:null);
+  window.navigateTo=function(page){
+    orig&&orig(page);
+    setTimeout(()=>{
+      if(page==='assignments') loadAssignments();
+      else if(page==='meetings') loadMeetings();
+      else if(page==='learning') loadLearning();
+    },80);
+  };
+});
+
+// ── INIT ────────────────────────────────────────────────
+async function loadAll(){
+  await checkEnrollment();
+  loadAssignments();
+  loadMeetings();
+  loadLearning();
+}
+loadAll();
+
+document.querySelectorAll('.canvas-sticky').forEach(s=>typeof makeDraggable==='function'&&makeDraggable(s));
+</script>
+</body>
+</html>

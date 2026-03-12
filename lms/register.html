@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — ASPIRE VISIONS LMS</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div id="loader-overlay">
+  <div class="loader-logo">
+    <div class="loader-logo-icon">🎓</div>
+    <div class="loader-logo-text"><h1>ASPIRE VISIONS</h1><span>Learning Management System</span></div>
+  </div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <p class="loader-text">Loading registration...</p>
+</div>
+
+<div class="auth-page">
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="logo">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text"><h2>ASPIRE VISIONS</h2><span>Learning Management System</span></div>
+      </div>
+      <h1 class="auth-headline">Start Your<br><em>Learning Journey</em><br>Today.</h1>
+      <p class="auth-subtext">Join thousands of students and trainers building skills and advancing their careers through our premium LMS platform.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="auth-feature-icon">🆓</div><span>Free account — no credit card needed</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">⚡</div><span>Instant access after registration</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">🔒</div><span>Your data stays private and secure</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">📱</div><span>Access on any device, anytime</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-container">
+      <div class="auth-form-header">
+        <h2>Create Account</h2>
+        <p>Fill in your details to get started</p>
+      </div>
+
+      <div class="account-toggle" id="type-toggle">
+        <button class="active" data-type="student">🎓 Student Account</button>
+        <button data-type="trainer">👨‍🏫 Trainer Account</button>
+      </div>
+
+      <div id="reg-error"   class="alert alert-error"   style="display:none;"></div>
+      <div id="reg-success" class="alert alert-success" style="display:none;">✅ Account created! Redirecting to your portal...</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="reg-first" class="form-input" placeholder="John" autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label>Last Name <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="reg-last" class="form-input" placeholder="Doe" autocomplete="family-name">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address <span style="color:var(--danger)">*</span></label>
+        <input type="email" id="reg-email" class="form-input" placeholder="you@example.com" autocomplete="email">
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="reg-phone" class="form-input" placeholder="+1 234 567 8900">
+      </div>
+
+      <!-- Trainer-only -->
+      <div id="trainer-fields" style="display:none;">
+        <div class="form-group">
+          <label>Specialization / Subject</label>
+          <input type="text" id="reg-spec" class="form-input" placeholder="e.g. Mathematics, Business Management">
+        </div>
+        <div class="form-group">
+          <label>Trainer Access Code <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="reg-code" class="form-input" placeholder="Enter your institution access code">
+          <p style="font-size:0.75rem;color:var(--gray-400);margin-top:4px;">Demo code: <strong>ASPIRE2024</strong></p>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Password <span style="color:var(--danger)">*</span></label>
+          <div class="input-wrap">
+            <input type="password" id="reg-pass" class="form-input" placeholder="Min. 6 characters">
+            <span class="input-icon toggle-password">👁</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password <span style="color:var(--danger)">*</span></label>
+          <div class="input-wrap">
+            <input type="password" id="reg-confirm" class="form-input" placeholder="Repeat password">
+            <span class="input-icon toggle-password">👁</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password strength -->
+      <div id="pass-strength-wrap" style="margin-top:-8px;margin-bottom:16px;display:none;">
+        <div style="height:4px;background:var(--gray-200);border-radius:2px;overflow:hidden;">
+          <div id="pass-strength-bar" style="height:100%;width:0%;transition:all 0.3s;border-radius:2px;background:var(--danger);"></div>
+        </div>
+        <p id="pass-strength-text" style="font-size:0.75rem;margin-top:4px;color:var(--gray-400);"></p>
+      </div>
+
+      <div class="form-group">
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:0.85rem;color:var(--gray-600);">
+          <input type="checkbox" id="terms-check" style="margin-top:2px;accent-color:var(--gold);">
+          I agree to the <a href="#" class="auth-link" style="margin:0 3px;">Terms of Service</a> and <a href="#" class="auth-link" style="margin-left:3px;">Privacy Policy</a>
+        </label>
+      </div>
+
+      <button class="btn-primary" id="reg-btn">Create Account →</button>
+
+      <div class="auth-switch">Already have an account? <a href="index.html">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  let selectedType = 'student';
+
+  // Account type toggle
+  document.querySelectorAll('#type-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#type-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedType = btn.dataset.type;
+      document.getElementById('trainer-fields').style.display = selectedType === 'trainer' ? 'block' : 'none';
+    });
+  });
+
+  // Password strength meter
+  document.getElementById('reg-pass').addEventListener('input', function() {
+    const val = this.value;
+    const wrap = document.getElementById('pass-strength-wrap');
+    const bar  = document.getElementById('pass-strength-bar');
+    const txt  = document.getElementById('pass-strength-text');
+
+    if (!val) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'block';
+
+    let s = 0;
+    if (val.length >= 6) s++;
+    if (val.length >= 10) s++;
+    if (/[A-Z]/.test(val)) s++;
+    if (/[0-9]/.test(val)) s++;
+    if (/[^A-Za-z0-9]/.test(val)) s++;
+
+    const levels = [
+      { w:'20%', c:'#E74C3C', t:'Too short' },
+      { w:'40%', c:'#E74C3C', t:'Weak' },
+      { w:'60%', c:'#F39C12', t:'Fair' },
+      { w:'80%', c:'#3498DB', t:'Good' },
+      { w:'100%',c:'#27AE60', t:'Strong ✓' },
+    ];
+    const l = levels[Math.min(s, 4)];
+    bar.style.width = l.w; bar.style.background = l.c;
+    txt.textContent = l.t; txt.style.color = l.c;
+  });
+
+  // Register handler
+  async function doRegister() {
+    const firstName    = document.getElementById('reg-first').value.trim();
+    const lastName     = document.getElementById('reg-last').value.trim();
+    const email        = document.getElementById('reg-email').value.trim();
+    const phone        = document.getElementById('reg-phone').value.trim();
+    const password     = document.getElementById('reg-pass').value;
+    const confirm      = document.getElementById('reg-confirm').value;
+    const specialization = document.getElementById('reg-spec') ? document.getElementById('reg-spec').value.trim() : '';
+    const trainerCode  = document.getElementById('reg-code') ? document.getElementById('reg-code').value.trim() : '';
+    const termsChecked = document.getElementById('terms-check').checked;
+
+    const errEl = document.getElementById('reg-error');
+    errEl.style.display = 'none';
+
+    // Clear field borders
+    ['reg-first','reg-last','reg-email','reg-pass','reg-confirm'].forEach(id => {
+      document.getElementById(id).style.borderColor = '';
+    });
+
+    // Validation
+    const errors = [];
+    if (!firstName) { errors.push('First name'); document.getElementById('reg-first').style.borderColor = 'var(--danger)'; }
+    if (!lastName)  { errors.push('Last name');  document.getElementById('reg-last').style.borderColor  = 'var(--danger)'; }
+    if (!email || !email.includes('@')) { errors.push('Valid email'); document.getElementById('reg-email').style.borderColor = 'var(--danger)'; }
+    if (password.length < 6) { errors.push('Password (min 6 chars)'); document.getElementById('reg-pass').style.borderColor = 'var(--danger)'; }
+    if (password !== confirm) { errors.push('Passwords must match'); document.getElementById('reg-confirm').style.borderColor = 'var(--danger)'; }
+    if (!termsChecked) errors.push('Please accept the Terms of Service');
+    if (selectedType === 'trainer') {
+      const codeVal = (document.getElementById('reg-code')?.value || '').trim();
+      if (codeVal !== 'ASPIRE2024') {
+        errors.push('Invalid trainer access code — use: ASPIRE2024');
+        if (document.getElementById('reg-code')) {
+          document.getElementById('reg-code').style.borderColor = 'var(--danger)';
+        }
+      }
+    }
+
+    if (errors.length) {
+      errEl.innerHTML = '❌ ' + errors.join(' · ');
+      errEl.style.display = 'flex';
+      errEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+
+    // Call auth system
+    const result = await AV_DB.register({
+      firstName, lastName, email, password,
+      type: selectedType, phone, specialization, trainerCode
+    });
+
+    if (!result.success) {
+      errEl.innerHTML = '❌ ' + result.message;
+      errEl.style.display = 'flex';
+      return;
+    }
+
+    // Success!
+    document.getElementById('reg-success').style.display = 'flex';
+    document.getElementById('reg-btn').textContent = 'Account Created! ✅';
+    document.getElementById('reg-btn').disabled = true;
+    document.getElementById('reg-btn').style.opacity = '0.7';
+
+    setTimeout(() => {
+      location.href = result.user.type === 'trainer' ? 'trainer-dashboard.html' : 'student-dashboard.html';
+    }, 1200);
+  }
+
+  document.getElementById('reg-btn').addEventListener('click', doRegister);
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') doRegister(); });
+</script>
+</body>
+</html>
